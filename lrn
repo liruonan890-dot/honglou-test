@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>红楼梦性格测试</title>
+<style>
+body{
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background:#f5f6f7;
+    margin:0;
+    padding:0;
+    color:#444;
+}
+.container{
+    max-width:420px;
+    margin:20px auto;
+    padding:15px;
+}
+.card{
+    background:#ffffff;
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.06);
+}
+h1{
+    font-size:20px;
+    text-align:center;
+    color:#555;
+}
+.option{
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    background:#eef2f3;
+    cursor:pointer;
+}
+.option.selected{
+    background:#d9e6e9;
+}
+.btn{
+    margin-top:15px;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    width:100%;
+    background:#c7d7db;
+    color:#333;
+    font-size:14px;
+}
+.hidden{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<div class="card" id="app">
+
+<h1>红楼梦性格测试</h1>
+<p id="intro">
+在《红楼梦》的世界里，每个人物都有独特的性格与命运。<br>
+回答以下15个问题，看看你最像谁。
+</p>
+
+<div id="questionBox"></div>
+
+<button class="btn" onclick="prevQuestion()">上一题</button>
+<button class="btn" onclick="nextQuestion()">下一题</button>
+
+<div id="result" class="hidden"></div>
+
+</div>
+</div>
+
+<script>
+const questions = [
+"你更倾向的生活方式是？",
+"面对冲突时你会？",
+"你更看重？",
+"朋友眼中的你是？",
+"你对爱情的态度是？",
+"面对压力时你？",
+"你更喜欢哪种环境？",
+"你处理人际关系的方式是？",
+"你更容易被什么打动？",
+"遇到失败你会？",
+"你更偏向？",
+"你如何表达情绪？",
+"你更擅长？",
+"你的人生目标是？",
+"你最害怕？"
+];
+
+const options = [
+["自由随性","稳重踏实","优雅精致"],
+["直接表达","冷静处理","回避沉默"],
+["感情","理性","面子"],
+["敏感","可靠","高冷"],
+["轰轰烈烈","细水长流","理智克制"],
+["独自消化","分析解决","寻求帮助"],
+["自然安静","秩序明确","精致讲究"],
+["真诚直接","圆滑周到","保持距离"],
+["真情","责任","利益"],
+["反思成长","重新规划","逃避"],
+["感性","理性","现实"],
+["直接表达","隐藏情绪","间接表现"],
+["共情","规划","应变"],
+["追求自我","稳定生活","社会认可"],
+["失去爱","失败","被忽视"]
+];
+
+let answers = new Array(15).fill(null);
+let current = 0;
+
+function render(){
+    if(current>=15){
+        showResult();
+        return;
+    }
+    let html = "<p>"+(current+1)+". "+questions[current]+"</p>";
+    options[current].forEach((opt,i)=>{
+        html += `<div class="option ${answers[current]==i?'selected':''}" onclick="selectOption(${i})">${opt}</div>`;
+    });
+    document.getElementById("questionBox").innerHTML = html;
+}
+
+function selectOption(i){
+    answers[current]=i;
+    render();
+    setTimeout(()=>nextQuestion(),200);
+}
+
+function nextQuestion(){
+    if(answers[current]==null){
+        alert("请选择一个选项");
+        return;
+    }
+    current++;
+    render();
+}
+
+function prevQuestion(){
+    if(current>0){
+        current--;
+        render();
+    }
+}
+
+function showResult(){
+    document.getElementById("questionBox").classList.add("hidden");
+
+    let score = answers.reduce((a,b)=>a+b,0);
+
+    let resultText = "";
+
+    if(score<15){
+        resultText = "<h2>林黛玉</h2><p>你敏感细腻，情感丰富，重视真心与灵魂共鸣，但容易多思多虑。</p>";
+    }else if(score<25){
+        resultText = "<h2>贾宝玉</h2><p>你重情重义，讨厌世俗束缚，追求真情与自由。</p>";
+    }else if(score<35){
+        resultText = "<h2>薛宝钗</h2><p>你理性温和，处事周全，懂得平衡现实与情感。</p>";
+    }else{
+        resultText = "<h2>王熙凤</h2><p>你精明强势，行动力极强，擅长掌控局面。</p>";
+    }
+
+    document.getElementById("result").innerHTML = resultText;
+    document.getElementById("result").classList.remove("hidden");
+}
+
+render();
+</script>
+</body>
+</html>
